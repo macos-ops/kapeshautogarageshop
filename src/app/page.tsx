@@ -1,69 +1,250 @@
-import Image from "next/image";
+import BookingForm from "@/components/BookingForm";
+
+const services = [
+  {
+    number: "01",
+    title: "Engine Diagnostics",
+    description:
+      "Find faults accurately with professional vehicle diagnostic checks.",
+  },
+  {
+    number: "02",
+    title: "Engine Repair",
+    description:
+      "Reliable engine troubleshooting, repairs and routine maintenance.",
+  },
+  {
+    number: "03",
+    title: "Brake & Suspension",
+    description:
+      "Keep your vehicle safe, stable and ready for the road.",
+  },
+  {
+    number: "04",
+    title: "Oil & General Service",
+    description:
+      "Oil changes, filters, inspections and scheduled vehicle servicing.",
+  },
+  {
+    number: "05",
+    title: "Electrical Systems",
+    description:
+      "Help with batteries, wiring, starting issues and electrical faults.",
+  },
+  {
+    number: "06",
+    title: "Vehicle Inspection",
+    description:
+      "Identify potential problems and understand what your vehicle needs.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main>
+      <header className="site-header">
+        <a className="brand" href="#">
+          <span className="brand-icon">K</span>
+          <span>
+            KAPESH <strong>AUTO GARAGE</strong>
+            <small>PROFESSIONAL AUTOMOTIVE CARE</small>
+          </span>
+        </a>
+
+        <nav className="navigation">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#about">About us</a>
+        </nav>
+
+        <a className="header-cta" href="#booking">
+          Book a service ↗
+        </a>
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hero-content">
+          <div className="eyebrow">
+            <span className="status-dot" />
+            YOUR TRUSTED AUTOMOTIVE PARTNER
+          </div>
+
+          <h1>
+            KEEP YOUR CAR.
+            <br />
+            <span>ON THE ROAD.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+
+          <p className="hero-description">
+            Professional vehicle maintenance and repair you can count on.
+            Quality workmanship, honest communication and service built
+            around you.
+          </p>
+
+          <div className="hero-actions">
+            <a className="button-primary" href="#booking">
+              Book your service <span>↗</span>
+            </a>
+            <a className="button-outline" href="#services">
+              Explore services
+            </a>
+          </div>
+
+          <div className="hero-details">
+            <div>
+              <strong>01</strong>
+              <span>Expert care</span>
+            </div>
+            <div>
+              <strong>02</strong>
+              <span>Quality repairs</span>
+            </div>
+            <div>
+              <strong>03</strong>
+              <span>Customer first</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-visual">
+          <div className="visual-grid" />
+          <div className="visual-label">ENGINEERED FOR THE ROAD</div>
+          <div className="car-art" aria-label="Automotive illustration">
+            <svg
+              viewBox="0 0 640 350"
+              role="img"
+              aria-label="Stylized sports car illustration"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              <defs>
+                <linearGradient id="carPaint" x1="0" y1="0" x2="0.8" y2="1">
+                  <stop offset="0%" stopColor="#ffdf70" />
+                  <stop offset="45%" stopColor="#e7a900" />
+                  <stop offset="100%" stopColor="#8b5700" />
+                </linearGradient>
+              </defs>
+              <ellipse
+                cx="330"
+                cy="292"
+                rx="250"
+                ry="25"
+                fill="#000"
+                opacity=".55"
+              />
+              <path
+                d="M80 235 L110 195 L205 174 L277 105 Q293 90 326 91 L414 102 Q435 107 457 134 L512 180 L563 201 L581 239 L565 269 L87 269 L63 253 Z"
+                fill="url(#carPaint)"
+                stroke="#ffe59a"
+                strokeWidth="3"
+              />
+              <path
+                d="M220 170 L290 111 Q301 103 324 105 L360 109 L390 169 Z"
+                fill="#17202a"
+                stroke="#ffdc68"
+                strokeWidth="3"
+              />
+              <path
+                d="M371 111 L408 117 Q423 121 438 142 L459 169 L401 169 Z"
+                fill="#17202a"
+                stroke="#ffdc68"
+                strokeWidth="3"
+              />
+              <path
+                d="M117 202 L197 183 L450 184 L510 201 L485 219 L123 219 Z"
+                fill="#f5c64e"
+                opacity=".65"
+              />
+              <path
+                d="M80 235 L145 237 L130 252 L73 251 Z"
+                fill="#fff0bd"
+              />
+              <path
+                d="M510 218 L566 225 L559 242 L509 238 Z"
+                fill="#ff453a"
+              />
+              <path
+                d="M259 223 L350 223 L350 230 L259 230 Z"
+                fill="#252525"
+              />
+              <circle
+                cx="180"
+                cy="265"
+                r="45"
+                fill="#101214"
+                stroke="#777"
+                strokeWidth="6"
+              />
+              <circle cx="180" cy="265" r="23" fill="#bfc4c8" />
+              <circle cx="180" cy="265" r="10" fill="#343a40" />
+              <circle
+                cx="468"
+                cy="265"
+                r="45"
+                fill="#101214"
+                stroke="#777"
+                strokeWidth="6"
+              />
+              <circle cx="468" cy="265" r="23" fill="#bfc4c8" />
+              <circle cx="468" cy="265" r="10" fill="#343a40" />
+            </svg>
+          </div>
+          <div className="visual-caption">
+            <span>BUILT ON PRECISION.</span>
+            <span>DRIVEN BY TRUST.</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="services section" id="services">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">WHAT WE DO</span>
+            <h2>Care for every mile.</h2>
+          </div>
+          <p>
+            From routine maintenance to complex repairs, get the care your
+            vehicle deserves.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="service-grid">
+          {services.map((service) => (
+            <article className="service-card" key={service.number}>
+              <span className="service-number">{service.number}</span>
+              <div className="service-symbol">↗</div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <a href="#booking">Request service <span>→</span></a>
+            </article>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="about section" id="about">
+        <div className="about-mark">K<span>.</span></div>
+        <div>
+          <span className="eyebrow">THE KAPESH STANDARD</span>
+          <h2>Your vehicle deserves the right hands.</h2>
+          <p>
+            We aim to make vehicle care straightforward, with clear
+            communication, dependable workmanship and service tailored to
+            your needs.
+          </p>
+        </div>
+      </section>
+
+    <BookingForm /> 
+
+      <footer className="site-footer">
+        <a className="brand footer-brand" href="#home">
+          <span className="brand-icon">K</span>
+          <span>
+            KAPESH <strong>AUTO GARAGE</strong>
+            <small>PROFESSIONAL AUTOMOTIVE CARE</small>
+          </span>
+        </a>
+        <p>Quality care. Dependable repairs. Every journey.</p>
+       <span>© 2026 Kapesh Auto Garage</span> 
+      </footer>
+    </main>
   );
 }
