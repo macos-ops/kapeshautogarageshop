@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
 import { createClient } from "@supabase/supabase-js";
 
-
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.SUPABASE_SECRET_KEY!,
@@ -15,10 +14,76 @@ const supabaseAdmin = createClient(
   }
 );
 
+async function verifyOwner() {
+  const supabase = await createServerClient();
+
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    return { authorized: false as const, status: 401 };
+  }
+
+  const { data: profile, error } = await supabaseAdmin
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error || profile?.role !== "owner") {
+    return { authorized: false as const, status: 403 };
+  }
+
+  return { authorized: true as const };
+}
+
+// GET: Retrieve the staff directory.
+export async function GET() {
+  const access = await verifyOwner();
+
+  if (!access.authorized) {
+    return NextResponse.json(
+      { error: "Owner access required." },
+      { status: access.status }
+    );
+  }
+
+  try {
+    const { data: staff, error } = await supabaseAdmin
+      .from("profiles")
+      .select("id, username, role")
+      .eq("role", "staff")
+      .order("username", { ascending: true });
+
+    if (error) {
+      console.error("Staff directory error:", error);
+
+      return NextResponse.json(
+        { error: "Could not load staff directory." },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({
+      staff: staff ?? [],
+    });
+  } catch (error) {
+    console.error("Staff directory API error:", error);
+
+    return NextResponse.json(
+      { error: "An unexpected server error occurred." },
+      { status: 500 }
+    );
+  }
+}
+
+// POST: Create a new staff account.
 export async function POST(request: Request) {
   try {
-    // Verify the signed-in user using their server-side session.
     const supabase = await createServerClient();
+
     const {
       data: { user },
       error: authError,
@@ -31,8 +96,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Only an owner can create staff accounts.
-    const { data: profile, error: profileError } = await supabase
+    const { data: profile, error: profileError } = await supabaseAdmin
       .from("profiles")
       .select("role")
       .eq("id", user.id)
@@ -46,10 +110,12 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
+
     const username =
       typeof body.username === "string"
         ? body.username.trim().toLowerCase()
         : "";
+
     const password =
       typeof body.password === "string" ? body.password : "";
 
@@ -70,10 +136,9 @@ export async function POST(request: Request) {
       );
     }
 
-    // Reserve a unique internal email for username-based login.
     const internalEmail = `${username}@staff.kapesh.internal`;
 
-    const { data: existing, error: lookupError } = await supabase
+    const { data: existing, error: lookupError } = await supabaseAdmin
       .from("profiles")
       .select("id")
       .ilike("username", username)
@@ -93,7 +158,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Create the Auth account using the server-only Admin API.
     const { data: created, error: createError } =
       await supabaseAdmin.auth.admin.createUser({
         email: internalEmail,
@@ -109,7 +173,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Store the account's role and username.
     const { error: insertError } = await supabaseAdmin
       .from("profiles")
       .insert({
@@ -120,7 +183,6 @@ export async function POST(request: Request) {
       });
 
     if (insertError) {
-      // Roll back the Auth account if the profile could not be created.
       await supabaseAdmin.auth.admin.deleteUser(created.user.id);
 
       return NextResponse.json(
@@ -140,7 +202,9 @@ export async function POST(request: Request) {
       },
       { status: 201 }
     );
-  } catch {
+  } catch (error) {
+    console.error("Staff creation error:", error);
+
     return NextResponse.json(
       { error: "An unexpected server error occurred." },
       { status: 500 }
